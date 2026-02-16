@@ -1,6 +1,11 @@
 # Mackworth Clock Test + Mind Wandering Questionnaire
 
 Web application created as a diploma project.
+## Live demo
+- OrbitSat (online): https://orbitsat.vercel.app/
+
+## Data / output
+- Task and questionnaire results are stored in PostgreSQL via Prisma (see schema and migrations in the repo).
 
 ## Stack
 - Next.js (App Router) + TypeScript
