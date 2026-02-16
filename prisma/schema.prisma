@@ -1,0 +1,60 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Participant {
+  id        String    @id @default(cuid())
+  createdAt DateTime  @default(now())
+  anonTag   String    @unique
+  age       Int?
+  sessions  Session[]
+}
+
+model Session {
+  id            String      @id @default(cuid())
+  createdAt     DateTime    @default(now())
+  participantId String
+  participant   Participant @relation(fields: [participantId], references: [id])
+  protocol      String
+  consentGiven  Boolean     @default(false)
+
+  trials Trial[]
+  mw     MindWandering?
+
+  @@index([participantId])
+}
+
+model Trial {
+  id            String   @id @default(cuid())
+  createdAt     DateTime @default(now())
+  sessionId     String
+  session       Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  trialIndex    Int
+  blockNumber   Int
+  isDeviant     Boolean
+  responded     Boolean
+  reactionMs    Int?
+  correct       Boolean?
+  responseCount Int?
+  timestamp     DateTime  @default(now())
+
+  @@unique([sessionId, trialIndex])
+  @@index([sessionId, blockNumber])
+}
+
+model MindWandering {
+  id          String   @id @default(cuid())
+  sessionId   String   @unique
+  answers     Json
+  rawScore    Int
+  norm0to100  Float
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  session     Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+}

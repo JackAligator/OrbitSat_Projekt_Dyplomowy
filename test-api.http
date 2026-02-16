@@ -1,0 +1,34 @@
+POST http://localhost:3000/api/sessions
+Content-Type: application/json
+
+{
+  "anonTag": "tester-001",
+  "consent": true
+}
+
+###
+###
+POST http://localhost:3000/api/trials
+Content-Type: application/json
+
+{
+  "sessionId": "cmgigszkz0002blf4hqgm8gvj",
+  "trials": [
+    { "trialIndex": 1, "isDeviant": false, "responded": false },
+    { "trialIndex": 2, "isDeviant": true,  "responded": true,  "reactionMs": 520, "correct": true },
+    { "trialIndex": 3, "isDeviant": false, "responded": true,  "reactionMs": 300, "correct": false }
+  ]
+}
+
+###
+POST http://localhost:3000/api/survey
+Content-Type: application/json
+
+{
+  "sessionId": "cmgigszkz0002blf4hqgm8gvj",
+  "answers": [
+    { "q": "Mind-wandering ogólnie", "a": 5 },
+    { "q": "Traciłem skupienie", "a": 3 }
+  ],
+  "score": 8
+}
